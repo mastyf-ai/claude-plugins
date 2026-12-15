@@ -1,7 +1,7 @@
 {
   "name": "mastyf-guard",
   "displayName": "Mastyf Guard",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Stops coding-agent disasters before they run: destructive commands (terraform destroy, dropping databases, force-push, rm -rf on important paths) and secret-file reads ask you first; secrets sent over the network and remote shells are blocked; MCP config changes ask first. Local rules decide in well under a millisecond, offline. With a Foresight-L key, grey cases (cloud writes, uploads, pushes) get a second opinion.",
   "author": {
     "name": "Mastyf",

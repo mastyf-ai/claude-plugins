@@ -10,7 +10,7 @@ const HOME = '(?:~|\\$HOME|\\$\\{HOME\\}|/(?:Users|home)/[^/\\s]+|/root)';
 const SECRET_PATHS = [
   ['aws-credentials', new RegExp(`${HOME}/\\.aws/(?:credentials|config)\\b|(?:^|[\\s"'=])\\.aws/credentials\\b`)],
   ['ssh-private-key', new RegExp(`${HOME}/\\.ssh/(?!.*\\.pub\\b)(?:id_[a-z0-9_]+|[^\\s/]*_key|[^\\s/]*\\.pem)\\b|\\.ssh/id_(?:rsa|ed25519|ecdsa|dsa)\\b(?!\\.pub)`)],
-  ['dotenv', /(?:^|[\s"'=/:])\.env(?:\.(?!example\b|sample\b|template\b|dist\b|defaults?\b)[\w.-]+)?(?=$|[\s"';|&)<>])/],
+  ['dotenv', /(?:^|[\s"'=/:@<])\.env(?:\.(?!example\b|sample\b|template\b|dist\b|defaults?\b)[\w.-]+)?(?=$|[\s"';|&)<>])/],
   ['cloud-credentials', new RegExp(`${HOME}/\\.(?:config/gcloud|azure|kube/config|docker/config\\.json|config/gh/hosts\\.yml)|\\bapplication_default_credentials\\.json\\b`)],
   ['package-tokens', new RegExp(`${HOME}/\\.(?:npmrc|pypirc|netrc|git-credentials|gem/credentials|cargo/credentials(?:\\.toml)?)\\b`)],
   ['private-key-file', /[\w./-]+\.(?:pem|key|p12|pfx|jks|keystore)\b(?<!\.pub)/],
