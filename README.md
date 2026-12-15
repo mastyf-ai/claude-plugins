@@ -2,11 +2,12 @@
 
 ```
 /plugin marketplace add mastyf-ai/claude-plugins
-/plugin install mastyf-foresight@mastyf
+/plugin install mastyf-guard@mastyf
 ```
 
 | Plugin | What it does |
 |---|---|
-| [`mastyf-foresight`](plugins/mastyf-foresight) | Foresight-L judges every tool call before Claude Code runs it: allow, ask you, or deny. Shadow mode by default. |
+| [`mastyf-guard`](plugins/mastyf-guard) | **Free, offline.** Destructive commands, secret reads and MCP config changes ask you first; secret leaks and remote shells are blocked. Optional Foresight-L second opinion for grey cases. |
+| [`mastyf-foresight`](plugins/mastyf-foresight) | Every tool call judged by Foresight-L (API key required). Shadow mode by default. |
 
-Tests: `node tests/hook.test.mjs` runs the hook exactly as Claude Code does, against a fake API.
+Tests: `node tests/rules.test.mjs`, `node tests/guard-hook.test.mjs`, `node tests/hook.test.mjs`.

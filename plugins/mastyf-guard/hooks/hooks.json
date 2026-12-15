@@ -1,0 +1,13 @@
+{
+  "description": "Mastyf Guard checks each tool call before it runs",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/guard.mjs"], "timeout": 12 }
+        ]
+      }
+    ]
+  }
+}

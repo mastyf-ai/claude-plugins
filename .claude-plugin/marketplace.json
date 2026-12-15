@@ -1,14 +1,36 @@
 {
   "name": "mastyf",
-  "description": "Mastyf plugins for Claude Code: Foresight-L checks each tool call before it runs.",
-  "owner": { "name": "Mastyf", "url": "https://www.mastyf.ai" },
+  "description": "Mastyf plugins for Claude Code: Guard stops destructive commands and secret leaks; Foresight-L checks every tool call.",
+  "owner": {
+    "name": "Mastyf",
+    "url": "https://www.mastyf.ai"
+  },
   "plugins": [
+    {
+      "name": "mastyf-guard",
+      "source": "./plugins/mastyf-guard",
+      "description": "Stops coding-agent disasters before they run: destructive commands and secret reads ask you first, secret leaks and remote shells are blocked. Local, offline, free; optional Foresight-L second opinion.",
+      "category": "security",
+      "tags": [
+        "security",
+        "guardrails",
+        "destructive-commands",
+        "secrets",
+        "mcp"
+      ]
+    },
     {
       "name": "mastyf-foresight",
       "source": "./plugins/mastyf-foresight",
       "description": "Foresight-L judges every tool call Claude Code is about to make (shell, file edits, MCP) and allows, holds or blocks it. Shadow mode by default.",
       "category": "security",
-      "tags": ["security", "guardrails", "prompt-injection", "mcp", "agents"]
+      "tags": [
+        "security",
+        "guardrails",
+        "prompt-injection",
+        "mcp",
+        "agents"
+      ]
     }
   ]
 }
