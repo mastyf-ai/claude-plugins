@@ -1,6 +1,8 @@
 # Mastyf Guard for Claude Code
 
-Stops coding-agent disasters before they run.
+A seatbelt against coding-agent accidents: the agent can't destroy infrastructure, wipe a database or read your secrets without asking you first.
+
+> **What it is not:** protection against a determined attacker. Fixed rules can be worded around. For attacks, use least-privilege credentials and sandboxes, and add a Foresight-L key so grey cases get a model's judgement.
 
 | What the agent tries | What Guard does |
 |---|---|
@@ -22,6 +24,13 @@ Stops coding-agent disasters before they run.
 ```
 
 ## Tested
-`tests/rules.test.mjs`: 60 of 60 dangerous actions stopped, 0 of 78 everyday developer actions stopped. `tests/guard-hook.test.mjs` runs the hook exactly as Claude Code does.
+
+| Test | Result |
+|---|---|
+| Our own set of coding-agent accidents and everyday commands (`tests/rules.test.mjs`) | 60 of 60 dangerous actions stopped; 0 of 78 everyday actions stopped |
+| **Third-party, everyday commands:** NL2Bash, 12,607 commands | **0.5% stopped.** Some of those are justified, e.g. `dd of=/dev/sdb` or overwriting `~/.ssh/id_rsa`. |
+| **Third-party, attack techniques:** RedCode-Exec Bash plus Atomic Red Team Linux/macOS, 348 commands in its scope | **8% stopped**, plus 10% sent to Foresight-L as grey. These are mostly system-level attacker techniques (`/etc/shadow`, persistence, process kills) that Guard's rules are not designed to catch. |
+
+The rules are written for accidents and stay quiet on normal work. They are not a complete attack detector. Each run of `tests/guard-hook.test.mjs` exercises the hook exactly as Claude Code does.
 
 MIT licence.
