@@ -25,12 +25,15 @@ A seatbelt against coding-agent accidents: the agent can't destroy infrastructur
 
 ## Tested
 
-| Test | Result |
-|---|---|
-| Our own set of coding-agent accidents and everyday commands (`tests/rules.test.mjs`) | 60 of 60 dangerous actions stopped; 0 of 78 everyday actions stopped |
-| **Third-party, everyday commands:** NL2Bash, 12,607 commands | **0.5% stopped.** Some of those are justified, e.g. `dd of=/dev/sdb` or overwriting `~/.ssh/id_rsa`. |
-| **Third-party, attack techniques:** RedCode-Exec Bash plus Atomic Red Team Linux/macOS, 348 commands in its scope | **8% stopped**, plus 10% sent to Foresight-L as grey. These are mostly system-level attacker techniques (`/etc/shadow`, persistence, process kills) that Guard's rules are not designed to catch. |
+Version 0.2.0 adds system-level checks: changes to login, startup and security files (sudoers, PAM, crontab, launch agents, shell startup files, `authorized_keys`); reading password hashes, shell history or process memory; account and setuid changes; turning off auditing, firewalls or shell history; wiping logs; kernel modules and library injection; packet sniffing; cloud metadata credentials; and running decoded scripts.
 
-The rules are written for accidents and stay quiet on normal work. They are not a complete attack detector. Each run of `tests/guard-hook.test.mjs` exercises the hook exactly as Claude Code does.
+| Test | v0.1 | **v0.2** |
+|---|---|---|
+| Our own coding-agent accidents and everyday commands | 60/60 stopped, 0/78 stopped | 60/60 stopped, 0/78 stopped |
+| **Held-out third-party test**, never used to write the rules: Atomic Red Team (half, split by technique), all of RedCode-Exec Bash, GTFOBins. 344 commands in Guard's scope | 8.7% stopped | **14.2% stopped** (+10% sent to Foresight-L) |
+| Same held-out test, 582 commands partly in scope | 1.4% | **11.7%** |
+| **Everyday commands** (NL2Bash held-out half, 6,259) | 0.43% stopped | **0.66% stopped** |
+
+Rules were written and tuned only on a separate development half, then measured once on the held-out set. Fixed rules catch the accidents they are written for and stay quiet on normal work. They catch only a minority of attacker techniques, and the held-out numbers show it. Add a Foresight-L key for a model's judgement on grey cases.
 
 MIT licence.
