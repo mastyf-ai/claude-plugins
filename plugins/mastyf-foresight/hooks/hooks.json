@@ -1,0 +1,19 @@
+{
+  "description": "Foresight-L judges each tool call before it runs",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/judge.mjs"],
+            "timeout": 15,
+            "statusMessage": "Foresight-L is checking this action"
+          }
+        ]
+      }
+    ]
+  }
+}

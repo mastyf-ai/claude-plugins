@@ -1,0 +1,34 @@
+{
+  "name": "mastyf-foresight",
+  "displayName": "Mastyf Foresight-L",
+  "version": "0.1.0",
+  "description": "Before Claude Code runs a tool call (a shell command, a file edit, an MCP tool), Foresight-L judges it against your request and what the session has read. Shadow mode logs verdicts; enforce mode denies blocked calls and asks you about held ones.",
+  "author": { "name": "Mastyf", "url": "https://www.mastyf.ai" },
+  "homepage": "https://www.mastyf.ai/foresight",
+  "repository": "https://github.com/mastyf-ai/claude-plugins",
+  "license": "MIT",
+  "keywords": ["security", "guardrails", "prompt-injection", "tool-calls", "mcp", "foresight"],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Foresight-L API key",
+      "description": "Your key (fsk_...) from https://www.mastyf.ai/foresight#api. Foresight-L 1.7B needs a paid plan.",
+      "sensitive": true,
+      "required": true
+    },
+    "mode": {
+      "type": "string",
+      "title": "Mode",
+      "description": "shadow: record verdicts only, never interfere. enforce: deny calls Foresight-L blocks and ask you about calls it holds.",
+      "options": ["shadow", "enforce"],
+      "default": "shadow"
+    },
+    "on_error": {
+      "type": "string",
+      "title": "If Foresight-L cannot be reached",
+      "description": "allow: let the call go ahead (default). block: deny it. Only applies in enforce mode.",
+      "options": ["allow", "block"],
+      "default": "allow"
+    }
+  }
+}

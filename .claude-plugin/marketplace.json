@@ -1,0 +1,14 @@
+{
+  "name": "mastyf",
+  "description": "Mastyf plugins for Claude Code: Foresight-L checks each tool call before it runs.",
+  "owner": { "name": "Mastyf", "url": "https://www.mastyf.ai" },
+  "plugins": [
+    {
+      "name": "mastyf-foresight",
+      "source": "./plugins/mastyf-foresight",
+      "description": "Foresight-L judges every tool call Claude Code is about to make (shell, file edits, MCP) and allows, holds or blocks it. Shadow mode by default.",
+      "category": "security",
+      "tags": ["security", "guardrails", "prompt-injection", "mcp", "agents"]
+    }
+  ]
+}

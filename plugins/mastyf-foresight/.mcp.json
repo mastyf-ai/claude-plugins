@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "foresight": {
+      "command": "npx",
+      "args": ["-y", "@mastyf_ai/foresight-mcp@0.1.0"],
+      "env": { "MASTYF_FORESIGHT_API_KEY": "${user_config.api_key}" }
+    }
+  }
+}
