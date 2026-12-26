@@ -37,7 +37,7 @@ function tail(path, bytes = 2_000_000) {
 
 const text = (c) => (typeof c === 'string' ? c : Array.isArray(c) ? c.map((b) => (b && b.type === 'text' ? b.text : '')).join('\n') : '');
 
-export function context(entries, toolUseId) {
+function context(entries, toolUseId) {
   const users = []; const calls = []; const results = {};
   for (const e of entries) {
     const m = e.message || {}; const c = m.content;
@@ -68,7 +68,7 @@ async function main() {
   let res;
   try {
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), TIMEOUT_MS);
-    const r = await fetch(BASE + '/v1/judge', { method: 'POST', headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', 'User-Agent': 'mastyf-foresight-claude-plugin/0.1.0' }, body: JSON.stringify(body), signal: ctl.signal });
+    const r = await fetch(BASE + '/v1/judge', { method: 'POST', headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', 'User-Agent': 'mastyf-foresight-claude-plugin/0.1.1' }, body: JSON.stringify(body), signal: ctl.signal });
     clearTimeout(t);
     res = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(`API ${r.status}: ${res.detail || ''}`.slice(0, 200));
@@ -86,4 +86,4 @@ async function main() {
   return out(null);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+main();
